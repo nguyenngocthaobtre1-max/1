@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nước xịt dưỡng tóc Vỏ bưởi & Bồ kết Herbario - Giảm rụng, kích mọc tóc an toàn với 100% nguyên liệu thuần chay Việt Nam.">
+    <title>Herbario | Mỹ Phẩm Thuần Chay Việt Nam</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        herbario: { green: '#2D5A27', cream: '#F9F5F0', dark: '#333333', gold: '#D4AF37' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Montserrat', 'serif'],
+                    },
+                    spacing: { '18': '4.5rem' }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { background-color: #F9F5F0; color: #333333; overflow-x: hidden; }
+        
+        /* Animations */
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        .delay-100 { animation-delay: 0.1s; } .delay-200 { animation-delay: 0.2s; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Scrollbar & Image Hover */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .img-hover-zoom { transition: transform 0.7s ease; }
+        .group:hover .img-hover-zoom { transform: scale(1.05); }
+
+        /* Placeholders */
+        .visual-placeholder { background: linear-gradient(45deg, #e5e5e5 25%, #f2f2f2 25%, #f2f2f2 50%, #e5e5e5 50%, #e5e5e5 75%, #f2f2f2 75%, #f2f2f2 100%); background-size: 20px 20px; }
+        .macro-placeholder { background-color: #e5e5e5; background-image: repeating-linear-gradient(45deg, #f2f2f2 25%, transparent 25%, transparent 75%, #f2f2f2 75%, #f2f2f2), repeating-linear-gradient(45deg, #f2f2f2 25%, #e5e5e5 25%, #e5e5e5 75%, #f2f2f2 75%, #f2f2f2); background-position: 0 0, 10px 10px; background-size: 20px 20px; }
+        .cinematic-hero { background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.7)), repeating-linear-gradient(45deg, #2D5A27 0%, #1A3A16 100%); }
+
+        /* Slider Before/After */
+        .slider-container { position: relative; overflow: hidden; border-radius: 1rem; }
+        .slider-image-before { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; z-index: 10; border-right: 2px solid #fff; }
+        .slider-image-before img { width: 200vw; max-width: none; height: 100%; object-fit: cover; }
+        @media (min-width: 768px) { .slider-image-before img { width: 100%; } }
+        .slider-control { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 20; opacity: 0; cursor: ew-resize; }
+        .slider-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 15; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); pointer-events: none; color: #2D5A27; }
+        .before-placeholder { background: repeating-linear-gradient(-45deg, #e5e5e5, #e5e5e5 10px, #d4d4d4 10px, #d4d4d4 20px); }
+        .after-placeholder { background: repeating-linear-gradient(45deg, #2D5A2720, #2D5A2720 10px, #2D5A2710 10px, #2D5A2710 20px); }
+
+        /* Form Inputs */
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .form-input { width: 100%; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1rem 1.25rem; font-size: 1rem; transition: all 0.3s ease; background-color: #fafafa; }
+        .form-input:focus { outline: none; border-color: #2D5A27; box-shadow: 0 0 0 4px rgba(45, 90, 39, 0.1); background-color: #ffffff; }
+
+        /* Accordion & FAQ */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: slideDown 0.3s ease-in-out; }
+        details[open] summary .icon-plus { transform: rotate(45deg); color: #2D5A27; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Pop-up */
+        .popup-overlay { opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .popup-overlay.active { opacity: 1; visibility: visible; }
+        .popup-content { transform: scale(0.95) translateY(20px); opacity: 0; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); transition-delay: 0.1s; }
+        .popup-overlay.active .popup-content { transform: scale(1) translateY(0); opacity: 1; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="bg-herbario-green text-herbario-cream text-xs md:text-sm font-medium py-2 text-center px-4 relative z-50">
+        🌱 Miễn phí giao hàng toàn quốc cho đơn hàng từ 250.000đ. <a href="#checkout" class="underline ml-1 hover:text-white">Mua ngay</a>
+    </div>
+
+    <header class="bg-herbario-cream/95 backdrop-blur-md border-b border-black/5 sticky top-0 z-40">
+        <div class="max-w-[1200px] mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <button type="button" class="lg:hidden p-2 -ml-2 text-herbario-dark hover:text-herbario-green">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+
+                <nav class="hidden lg:flex items-center space-x-6 flex-1">
+                    <a href="#san-pham" class="text-sm font-semibold text-herbario-dark hover:text-herbario-green uppercase tracking-wider transition-colors">Thành Phần</a>
+                    <a href="#blog" class="text-sm font-semibold text-herbario-dark hover:text-herbario-green uppercase tracking-wider transition-colors">Cẩm Nang</a>
+                    <a href="#thuong-hieu" class="text-sm font-semibold text-herbario-dark hover:text-herbario-green uppercase tracking-wider transition-colors">Câu Chuyện</a>
+                    <a href="#faq" class="text-sm font-semibold text-herbario-dark hover:text-herbario-green uppercase tracking-wider transition-colors">Hỏi Đáp</a>
+                </nav>
+
+                <a href="#" class="flex-shrink-0 flex-1 lg:flex-none text-center">
+                    <span class="font-serif font-bold text-3xl tracking-widest text-herbario-green uppercase">Herbario</span>
+                </a>
+
+                <div class="flex items-center justify-end space-x-4 flex-1">
+                    <a href="#checkout" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 bg-herbario-green text-white font-semibold text-sm rounded-xl hover:bg-green-800 transition-colors shadow-sm">
+                        Mua Ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="relative w-full min-h-[85vh] flex items-center bg-herbario-cream overflow-hidden">
+            <div class="absolute inset-0 lg:left-1/2 w-full lg:w-1/2 h-full z-0">
+                <div class="w-full h-full visual-placeholder flex flex-col items-center justify-center p-8 border-l border-white/20">
+                    <span class="text-herbario-green font-bold text-lg bg-white/80 px-4 py-2 rounded">[ KHU VỰC VIDEO/ẢNH SẢN PHẨM 4K ]</span>
+                </div>
+            </div>
+            <div class="max-w-[1200px] w-full mx-auto px-4 lg:px-8 relative z-10 flex">
+                <div class="w-full lg:w-1/2 py-16 lg:py-24 bg-herbario-cream/90 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none p-6 lg:p-0 rounded-2xl lg:rounded-none lg:pr-12">
+                    <div class="fade-in-up inline-flex items-center space-x-2 bg-white/80 border border-herbario-green/20 px-3 py-1.5 rounded-full mb-6 shadow-sm">
+                        <span class="text-xs font-bold text-herbario-green uppercase tracking-wider">100% Vegan & Cruelty-Free</span>
+                    </div>
+                    <h1 class="fade-in-up delay-100 font-serif text-4xl md:text-5xl lg:text-[56px] font-bold leading-[1.1] text-herbario-dark mb-6">
+                        Đánh thức <span class="text-herbario-green italic font-medium">mái tóc dày</span> từ thiên nhiên.
+                    </h1>
+                    <p class="fade-in-up delay-200 text-base md:text-lg text-gray-700 mb-8 max-w-md leading-relaxed">
+                        Chấm dứt nỗi lo rụng tóc với liệu pháp <strong>Vỏ Bưởi & Bồ Kết</strong>. Thẩm thấu nhanh, an toàn tuyệt đối.
+                    </p>
+                    <div class="fade-in-up delay-200 flex flex-col sm:flex-row gap-4 mb-10">
+                        <a href="#checkout" class="inline-flex items-center justify-center px-8 py-4 bg-herbario-green text-white font-semibold text-base rounded-xl hover:bg-green-800 transition-all w-full sm:w-auto">MUA NGAY - 245.000đ</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="san-pham" class="py-16 md:py-32 bg-white overflow-hidden">
+            <div class="max-w-[1200px] mx-auto px-4 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-20 gap-6 reveal">
+                    <div class="max-w-2xl">
+                        <span class="block text-herbario-green font-semibold tracking-widest uppercase text-sm mb-4">Khoa học từ Tự nhiên</span>
+                        <h2 class="font-serif text-3xl md:text-5xl font-bold text-herbario-dark leading-tight">Nuôi dưỡng nang tóc với nguyên liệu bản địa.</h2>
+                    </div>
+                </div>
+                <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar md:grid md:grid-cols-3 gap-6 md:gap-8 pb-8 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 reveal">
+                    <div class="group min-w-[280px] md:min-w-0 flex-none snap-center">
+                        <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-6 relative macro-placeholder flex items-center justify-center"><span class="text-herbario-dark/50 font-medium px-4">[ẢNH MACRO VỎ BƯỞI]</span></div>
+                        <h3 class="font-serif text-2xl font-bold text-herbario-dark mb-2">Vỏ bưởi nguyên chất</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed line-clamp-2">Chứa Limonene nồng độ cao, kháng khuẩn, làm sạch sâu và kích thích tuần hoàn máu.</p>
+                    </div>
+                    <div class="group min-w-[280px] md:min-w-0 flex-none snap-center md:mt-12">
+                        <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-6 relative macro-placeholder flex items-center justify-center"><span class="text-herbario-dark/50 font-medium px-4">[ẢNH BỒ KẾT]</span></div>
+                        <h3 class="font-serif text-2xl font-bold text-herbario-dark mb-2">Bồ kết cô đặc</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed line-clamp-2">Lượng Saponin dồi dào tạo lớp bọt tự nhiên, nuôi dưỡng sợi tóc đen mượt.</p>
+                    </div>
+                    <div class="group min-w-[280px] md:min-w-0 flex-none snap-center">
+                        <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-6 relative macro-placeholder flex items-center justify-center"><span class="text-herbario-dark/50 font-medium px-4">[ẢNH CỎ MẦN TRẦU]</span></div>
+                        <h3 class="font-serif text-2xl font-bold text-herbario-dark mb-2">Cỏ mần trầu & Vitamin</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed line-clamp-2">Bổ sung Vitamin B5, tạo lớp màng ẩm bảo vệ nang tóc khỏi tác động môi trường.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-32 bg-herbario-cream overflow-hidden">
+            <div class="max-w-[1200px] mx-auto px-4 lg:px-8 reveal">
+                <div class="text-center max-w-3xl mx-auto mb-12 md:mb-20">
+                    <span class="block text-herbario-green font-semibold tracking-widest uppercase text-sm mb-4">Kết Quả Thật</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-herbario-dark leading-tight mb-6">Hàng ngàn mái tóc đã được <span class="italic text-herbario-green">"hồi sinh"</span></h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16 md:mb-24">
+                    <div class="relative w-full aspect-[4/3] md:aspect-[16/10] bg-white rounded-2xl shadow-lg slider-container" id="ba-slider">
+                        <div class="absolute inset-0 after-placeholder flex items-center justify-end pr-8">
+                            <span class="relative z-10 text-herbario-green font-serif font-bold text-2xl bg-white/80 px-4 py-2 rounded-lg">SAU 4 TUẦN</span>
+                        </div>
+                        <div class="slider-image-before before-placeholder flex items-center justify-start pl-8" id="ba-before">
+                            <span class="relative z-10 text-gray-500 font-serif font-bold text-2xl bg-white/80 px-4 py-2 rounded-lg whitespace-nowrap">TRƯỚC KHI DÙNG</span>
+                        </div>
+                        <div class="slider-button" id="ba-button"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path></svg></div>
+                        <input type="range" min="0" max="100" value="50" class="slider-control" id="ba-range">
+                    </div>
+                    <div class="flex flex-col justify-center px-4 lg:px-0">
+                        <blockquote class="font-serif text-xl md:text-2xl leading-relaxed text-herbario-dark mb-8">"Sự kết hợp giữa Limonene trong vỏ bưởi và Saponin từ bồ kết làm sạch sâu mà không phá vỡ màng ẩm."</blockquote>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-gray-300"></div>
+                            <div>
+                                <h4 class="font-bold text-herbario-dark text-lg">Dr. Phương Lê</h4>
+                                <p class="text-sm text-gray-500">Chuyên gia Da liễu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="py-16 md:py-32 bg-white">
+            <div class="max-w-[1200px] mx-auto px-4 lg:px-8 reveal">
+                <div class="text-center mb-12">
+                    <span class="inline-block py-1 px-3 rounded-full bg-green-50 text-herbario-green text-xs font-bold uppercase tracking-wider mb-4">Cẩm Nang Tóc</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-herbario-dark mb-4">Bí quyết khỏe đẹp từ Thiên nhiên</h2>
+                    <p class="text-gray-600">Herbario chia sẻ cùng bạn những mẹo chăm sóc tóc thuần chay chuẩn chuyên gia.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <article class="bg-gray-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+                        <a href="blog.html" class="block relative aspect-[4/3] overflow-hidden bg-gray-200 flex items-center justify-center">
+                            <span class="text-gray-500 text-sm z-10">[Ảnh Blog 1]</span>
+                        </a>
+                        <div class="p-6">
+                            <span class="text-herbario-green font-bold text-xs uppercase tracking-wider mb-3 block">Mẹo trị rụng tóc</span>
+                            <h3 class="font-serif text-lg font-bold text-herbario-dark mb-3 group-hover:text-herbario-green transition-colors">
+                                <a href="blog.html">5 Cách dùng tinh dầu bưởi kích thích mọc tóc hiệu quả</a>
+                            </h3>
+                            <a href="blog.html" class="text-sm font-bold text-herbario-dark group-hover:text-herbario-green">Đọc tiếp &rarr;</a>
+                        </div>
+                    </article>
+                    <article class="bg-gray-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+                        <a href="blog.html" class="block relative aspect-[4/3] overflow-hidden bg-gray-200 flex items-center justify-center">
+                            <span class="text-gray-500 text-sm z-10">[Ảnh Blog 2]</span>
+                        </a>
+                        <div class="p-6">
+                            <span class="text-herbario-green font-bold text-xs uppercase tracking-wider mb-3 block">Review Thực tế</span>
+                            <h3 class="font-serif text-lg font-bold text-herbario-dark mb-3 group-hover:text-herbario-green transition-colors">
+                                <a href="blog.html">Tại sao xịt tóc Herbario lại được mẹ bỉm sữa tin dùng?</a>
+                            </h3>
+                            <a href="blog.html" class="text-sm font-bold text-herbario-dark group-hover:text-herbario-green">Đọc tiếp &rarr;</a>
+                        </div>
+                    </article>
+                    <article class="bg-gray-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+                        <a href="blog.html" class="block relative aspect-[4/3] overflow-hidden bg-gray-200 flex items-center justify-center">
+                            <span class="text-gray-500 text-sm z-10">[Ảnh Blog 3]</span>
+                        </a>
+                        <div class="p-6">
+                            <span class="text-herbario-green font-bold text-xs uppercase tracking-wider mb-3 block">Lối Sống Thuần Chay</span>
+                            <h3 class="font-serif text-lg font-bold text-herbario-dark mb-3 group-hover:text-herbario-green transition-colors">
+                                <a href="blog.html">Mỹ phẩm thuần chay: Xu hướng làm đẹp bền vững 2026</a>
+                            </h3>
+                            <a href="blog.html" class="text-sm font-bold text-herbario-dark group-hover:text-herbario-green">Đọc tiếp &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="thuong-hieu" class="relative w-full h-[60vh] cinematic-hero flex items-center justify-center text-center px-4 overflow-hidden">
+            <div class="relative z-10 max-w-3xl mx-auto reveal">
+                <span class="inline-block py-1 px-3 rounded-full border border-white/30 text-white text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-sm">Câu chuyện thương hiệu</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight mb-6">
+                    Sự kết hợp hoàn mỹ giữa <br class="hidden md:block"> Nông nghiệp Việt & Mỹ phẩm Thuần chay.
+                </h2>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-32 bg-herbario-cream">
+            <div class="max-w-[1200px] mx-auto px-4 lg:px-8 reveal">
+                <div class="text-center mb-12">
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-herbario-dark mb-4">Hệ Thống Phân Phối</h2>
+                    <p class="text-gray-600">Tìm kiếm sản phẩm Herbario tại các cửa hàng chính hãng trên toàn quốc.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100 flex flex-col lg:flex-row gap-10">
+                    <div class="w-full lg:w-1/2 space-y-4">
+                        <details class="group bg-gray-50 border border-gray-200 rounded-xl" open>
+                            <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-herbario-dark outline-none">
+                                <span>Khu vực Miền Nam (15 điểm)</span>
+                                <span class="icon-plus w-6 h-6 flex items-center justify-center text-herbario-green transition-transform duration-300">+</path></svg></span>
+                            </summary>
+                            <div class="px-5 pb-5 text-sm text-gray-600 space-y-3">
+                                <p><strong class="text-herbario-dark">TP. HCM:</strong> Chuỗi Hasaki, Guardian.</p>
+                                <p><strong class="text-herbario-dark">Bình Dương:</strong> Đại lý Thủy Tiên.</p>
+                            </div>
+                        </details>
+                        <details class="group bg-gray-50 border border-gray-200 rounded-xl">
+                            <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold text-herbario-dark outline-none">
+                                <span>Khu vực Miền Bắc (12 điểm)</span>
+                                <span class="icon-plus w-6 h-6 flex items-center justify-center text-herbario-green transition-transform duration-300">+</path></svg></span>
+                            </summary>
+                            <div class="px-5 pb-5 text-sm text-gray-600 space-y-3">
+                                <p><strong class="text-herbario-dark">Hà Nội:</strong> Chuỗi Cocolux, Mint Cosmetics.</p>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <h3 class="font-serif text-xl font-bold text-herbario-dark mb-4">Trở thành Đối tác phân phối</h3>
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Họ và tên / Cửa hàng" required class="form-input">
+                            <input type="tel" placeholder="Số điện thoại" required class="form-input">
+                            <button type="button" class="w-full bg-herbario-dark text-white font-bold py-4 rounded-xl hover:bg-black transition-colors">Gửi Đăng Ký</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-16 md:py-32 bg-white">
+            <div class="max-w-[800px] mx-auto px-4 lg:px-8 reveal">
+                <div class="text-center mb-12">
+                    <span class="inline-block py-1 px-3 rounded-full bg-green-50 text-herbario-green text-xs font-bold uppercase tracking-wider mb-4">Hỗ trợ khách hàng</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-herbario-dark mb-6">Giải đáp từ Chuyên gia</h2>
+                </div>
+                <div class="space-y-4" id="faqContainer">
+                    <details class="faq-item group bg-gray-50 border border-gray-100 rounded-2xl overflow-hidden cursor-pointer">
+                        <summary class="flex items-center justify-between p-6 outline-none">
+                            <h2 class="font-serif font-bold text-lg text-herbario-dark">Xịt tóc Herbario có gây bết tóc không?</h2>
+                            <span class="icon-plus text-gray-400 font-bold text-xl">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-gray-600 border-t border-gray-100 pt-4">Hoàn toàn không. Với kết cấu dạng nước tinh chất thấm ngay sau 30 giây.</div>
+                    </details>
+                    <details class="faq-item group bg-gray-50 border border-gray-100 rounded-2xl overflow-hidden cursor-pointer">
+                        <summary class="flex items-center justify-between p-6 outline-none">
+                            <h2 class="font-serif font-bold text-lg text-herbario-dark">Dùng bao lâu thì thấy tóc con mọc?</h2>
+                            <span class="icon-plus text-gray-400 font-bold text-xl">+</span>
+                        </summary>
+                        <div class="px-6 pb-6 text-gray-600 border-t border-gray-100 pt-4">Thường sau 14 ngày sẽ giảm rụng rõ rệt và sau 4 tuần bắt đầu thấy tóc con mọc.</div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="checkout" class="py-16 md:py-32 bg-herbario-cream border-t border-herbario-green/10">
+            <div class="max-w-[1000px] mx-auto px-4 lg:px-8 reveal">
+                <div class="text-center mb-10 md:mb-16">
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-herbario-dark mb-4">Hoàn Tất Đặt Hàng</h2>
+                    <p class="text-base text-gray-600">Nhập thông tin bên dưới, Herbario sẽ giao hàng miễn phí đến bạn.</p>
+                </div>
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                    <div class="w-full md:w-5/12 bg-gray-50 p-6 md:p-10 border-b md:border-b-0 md:border-r border-gray-100">
+                        <h3 class="font-serif text-xl md:text-2xl font-bold text-herbario-dark mb-2">Xịt dưỡng tóc Vỏ bưởi & Bồ kết</h3>
+                        <p class="text-sm text-gray-500 mb-6">Dung tích: 100ml</p>
+                        <div class="flex items-center justify-between mb-8 pb-8 border-b border-gray-200">
+                            <div><span class="block text-sm text-gray-400 line-through mb-1">320.000đ</span><span class="font-serif text-2xl font-bold text-herbario-green">245.000đ</span></div>
+                            <div class="flex items-center border border-gray-200 rounded-xl bg-white h-[44px]">
+                                <button type="button" class="px-4 text-gray-500 text-lg" onclick="updateQty(-1)">−</button>
+                                <input type="number" id="qty" value="1" min="1" class="w-10 text-center font-semibold text-herbario-dark outline-none bg-transparent" readonly>
+                                <button type="button" class="px-4 text-gray-500 text-lg" onclick="updateQty(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-7/12 p-6 md:p-10">
+                        <form onsubmit="event.preventDefault(); window.location.href='thankyou-popup.html';">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <input type="text" placeholder="Họ và tên" required class="form-input">
+                                <input type="tel" placeholder="Số điện thoại" required class="form-input">
+                            </div>
+                            <div class="mb-8"><input type="text" placeholder="Địa chỉ nhận hàng" required class="form-input"></div>
+                            <div class="border-t border-gray-100 pt-6">
+                                <div class="flex justify-between items-end mb-6">
+                                    <span class="text-gray-500 font-medium">Tổng thanh toán:</span>
+                                    <span class="font-serif text-3xl font-bold text-herbario-green" id="totalPrice">245.000đ</span>
+                                </div>
+                                <button type="submit" class="w-full bg-herbario-green hover:bg-green-800 text-white font-bold text-lg py-4 rounded-xl shadow-lg uppercase">
+                                    Xác Nhận Đặt Hàng
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-herbario-dark text-white pt-16 md:pt-24 border-t-4 border-herbario-gold">
+        <div class="max-w-[1200px] mx-auto px-4 lg:px-8 pb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-8 text-center md:text-left">
+                <div>
+                    <span class="font-serif font-bold text-3xl text-herbario-green uppercase mb-6 block">Herbario</span>
+                    <p class="text-sm text-gray-400">Tiên phong liệu pháp tóc thuần chay Việt Nam.</p>
+                </div>
+                <div>
+                    <h4 class="font-serif font-bold text-lg mb-6">Hỗ Trợ</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#faq" class="hover:text-herbario-gold">Câu hỏi thường gặp</a></li>
+                        <li><a href="#blog" class="hover:text-herbario-gold">Cẩm nang tóc</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif font-bold text-lg mb-6">Kết Nối</h4>
+                    <p class="text-sm text-gray-400 mb-4">Theo dõi Herbario trên mạng xã hội</p>
+                    <div class="flex justify-center md:justify-start gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-herbario-green">FB</a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-herbario-green">IG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="chatbot-toggle" class="fixed bottom-6 right-6 w-14 h-14 bg-herbario-green text-white rounded-full flex items-center justify-center shadow-2xl z-[100] hover:scale-105">💬</button>
+    <div id="chatbot-window" class="fixed bottom-24 right-4 md:right-6 w-[calc(100%-32px)] md:w-[320px] bg-white rounded-2xl shadow-2xl border border-gray-100 z-[100] flex flex-col overflow-hidden transition-all duration-300 opacity-0 translate-y-10 pointer-events-none">
+        <div class="bg-herbario-green p-4 flex items-center justify-between">
+            <h3 class="text-white font-serif font-bold">Chuyên Gia Tư Vấn</h3>
+            <button id="chatbot-close" class="text-white">✕</button>
+        </div>
+        <div id="chat-body" class="chat-body flex-1 p-4 h-[300px] overflow-y-auto bg-herbario-cream flex flex-col gap-4"></div>
+        <div id="chat-options" class="p-4 bg-white border-t border-gray-100 flex flex-col gap-2"></div>
+    </div>
+
+    <div id="exitPopup" class="fixed inset-0 z-[200] popup-overlay bg-herbario-dark/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="popup-content bg-white w-full max-w-[500px] rounded-3xl shadow-2xl p-8 text-center relative">
+            <button onclick="hideExitPopup()" class="absolute top-4 right-4 text-gray-400 text-xl">✕</button>
+            <h3 class="font-serif text-2xl font-bold text-herbario-dark mb-4">Khoan đã! Bạn bỏ quên mã giảm giá 10%</h3>
+            <div class="bg-red-50 text-red-600 font-bold text-2xl py-3 rounded-xl mb-6">HERBARIO10</div>
+            <a href="#checkout" onclick="hideExitPopup()" class="block w-full py-4 bg-herbario-green text-white font-bold rounded-xl mb-3">Lấy Mã & Chốt Đơn</a>
+            <button onclick="hideExitPopup()" class="text-gray-400 text-sm underline">Không, tôi muốn rụng tóc tiếp</button>
+        </div>
+    </div>
+
+    <script>
+        // Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Slider Before/After
+        const sliderRange = document.getElementById('ba-range');
+        const sliderBefore = document.getElementById('ba-before');
+        if(sliderRange) {
+            sliderRange.addEventListener('input', (e) => {
+                sliderBefore.style.width = `${e.target.value}%`;
+            });
+        }
+
+        // Tính tiền Form Checkout
+        const unitPrice = 245000;
+        function updateQty(change) {
+            const input = document.getElementById('qty');
+            let newVal = parseInt(input.value) + change;
+            if(newVal >= 1) {
+                input.value = newVal;
+                document.getElementById('totalPrice').innerText = (newVal * unitPrice).toLocaleString('vi-VN') + 'đ';
+            }
+        }
+
+        // Chatbot đơn giản
+        const chatWindow = document.getElementById('chatbot-window');
+        const chatBody = document.getElementById('chat-body');
+        const chatOptions = document.getElementById('chat-options');
+        function toggleChat() {
+            if (chatWindow.classList.contains('opacity-100')) {
+                chatWindow.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                chatWindow.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            } else {
+                chatWindow.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                chatWindow.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                if (chatBody.innerHTML.trim() === '') {
+                    chatBody.innerHTML = `<div class="bg-white p-3 rounded-xl rounded-tl-none shadow-sm text-sm">Bạn đang gặp vấn đề gì về tóc ạ? 🌿</div>`;
+                    chatOptions.innerHTML = `<button class="w-full text-left p-2 border border-green-500 text-green-700 rounded mb-2" onclick="alert('Đã gửi thông tin')">Tóc rụng nhiều</button><button class="w-full text-left p-2 border border-green-500 text-green-700 rounded" onclick="alert('Đã gửi thông tin')">Tóc bết dính</button>`;
+                }
+            }
+        }
+        document.getElementById('chatbot-toggle').addEventListener('click', toggleChat);
+        document.getElementById('chatbot-close').addEventListener('click', toggleChat);
+
+        // Exit Intent Pop-up
+        let popupShown = false;
+        function showExitPopup() {
+            if (!popupShown) { document.getElementById('exitPopup').classList.add('active'); popupShown = true; }
+        }
+        function hideExitPopup() { document.getElementById('exitPopup').classList.remove('active'); }
+        document.addEventListener('mouseleave', (e) => { if (e.clientY < 0) showExitPopup(); });
+    </script>
+</body>
+</html>
